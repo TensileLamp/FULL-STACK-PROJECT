@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary-50: #f5f3ff;
+  --color-primary-100: #ede9fe;
+  --color-primary-200: #ddd6fe;
+  --color-primary-300: #c4b5fd;
+  --color-primary-400: #a78bfa;
+  --color-primary-500: #8b5cf6;
+  --color-primary-600: #7c3aed; /* Deep Rich Violet */
+  --color-primary-700: #6d28d9;
+  --color-primary-800: #5b21b6;
+  --color-primary-900: #4c1d95;
+
+  --radius-2xl: 1rem;
+  --radius-3xl: 1.5rem;
+  --radius-4xl: 2rem;
+
+  --shadow-premium: 0 25px 50px -12px rgba(0, 0, 0, 0.08);
+  --shadow-glow: 0 0 40px rgba(124, 58, 237, 0.15);
+}
+
+:root {
+  --background: #ffffff; /* Pure Paper White */
+  --foreground: #000000; /* Absolute Black */
+  --card: #ffffff;
+  --card-foreground: #000000;
+  --primary: #6d28d9;
+  --primary-foreground: #ffffff;
+  --border: #e2e8f0; /* Sharper Slate 200 */
+  --muted: #64748b;
+  --muted-foreground: #475569;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #000000; /* Pure Void Black */
+    --foreground: #ffffff; /* Pure Silk White */
+    --card: #0a0a0a; /* High-end dark card */
+    --card-foreground: #ffffff;
+    --primary: #c084fc; /* Vibrant Soft Violet */
+    --primary-foreground: #000000;
+    --border: #1a1a1a; /* Sharper Dark Border */
+    --muted: #4b5563;
+    --muted-foreground: #9ca3af;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11", "ss01";
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(109, 40, 217, 0.08) 0px, transparent 40%),
+    radial-gradient(at 100% 0%, rgba(192, 132, 252, 0.05) 0px, transparent 40%);
+  background-attachment: fixed;
+}
+
+/* Noise overlay for premium texture */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.03;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  z-index: 9999;
+}
+
+@layer components {
+  .glass {
+    @apply bg-white dark:bg-black backdrop-blur-2xl border border-slate-200 dark:border-white/10 shadow-2xl;
+  }
+  
+  .btn-premium {
+    @apply relative inline-flex items-center justify-center px-8 py-4 font-black uppercase tracking-widest transition-all duration-500 bg-black text-white dark:bg-white dark:text-black rounded-2xl hover:bg-primary-600 dark:hover:bg-primary-400 hover:text-white active:scale-95 overflow-hidden;
+  }
+
+  .card-premium {
+    @apply relative bg-white dark:bg-neutral-900 rounded-[2.5rem] shadow-premium border border-slate-200 dark:border-white/5 hover:border-primary-500/50 transition-all duration-500 hover:scale-[1.01];
+  }
+
+  .section-contrast {
+    @apply bg-neutral-50 dark:bg-neutral-900/50 border-y border-slate-200 dark:border-white/10;
+  }
+
+  .text-premium {
+    @apply text-slate-900 dark:text-white font-black tracking-tighter uppercase italic leading-[0.9];
+  }
+}
+
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-15px); }
+  100% { transform: translateY(0px); }
+}
+
+.animate-float {
+  animation: float 8s ease-in-out infinite;
+}
